@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap');
+
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 800px at 20% 10%, rgba(255, 182, 193, 0.35), rgba(255, 182, 193, 0) 60%),
+    radial-gradient(900px 600px at 80% 30%, rgba(255, 105, 180, 0.28), rgba(255, 105, 180, 0) 55%),
+    linear-gradient(180deg, rgba(255, 192, 203, 0.35), rgba(255, 105, 180, 0.25)),
+    #0b0f18;
+}
+
+.ai {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 10px;
+}
+
+
+.spinner {
+  & svg {
+    animation: spinner infinite 1s;
+
+    @media(max-width: 420px){
+      width: 50px;
+      height: 50px;
+    }
+  }
+
+}
+
+
+.chat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding-inline: 10px;
+  row-gap: 5px;
+  margin-block: 20px;
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+
+  @media(max-width: 420px){
+    margin-block: 10px;
+  }
+
+
+
+  &__header {
+    text-align: center;
+    font-size: 60px;
+    margin-bottom: 10px;
+    font-family: "Sixtyfour", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    color: purple;
+  }
+
+  &__form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    padding: 5px;
+  }
+
+  &__input {
+    outline: none;
+    border: none;
+    padding: 8px 4px;
+    font-size: 20px;
+    border-bottom: 2px solid purple;
+    margin-bottom: 20px;
+    background: transparent;
+
+    &:focus {
+      border-bottom: 2px solid green;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    padding: 5px;
+    border-radius: 50%;
+    color: white;
+    background:transparent;
+    align-self: center;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+
+    & svg {
+      color: purple;
+      opacity: 0.7;
+      width: 80px;
+      height: 80px;
+    }
+  }
+
+}
+
+.response {
+  width: 100%;
+  max-width: 800px;
+  max-height: 620px;
+  overflow: auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+
+
+  &__content {
+    @media(max-width: 420px) {
+      max-height: 520px;
+      overflow: auto;
+      padding-right: 2px;
+      color: #0b0f18;
+    }
+  }
+}
+
+@keyframes spinner {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
